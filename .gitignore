@@ -1,0 +1,34 @@
+# --- Java & Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+*.class
+*.jar
+*.war
+*.ear
+
+# --- Logs ---
+logs/
+*.log
+*.gz
+
+# --- IDEs & Config ---
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# --- Sensitive Data (CRITICO) ---
+# Evita subir archivos con credenciales
+application-dev.properties
+application-prod.properties
+
+# --- OS ---
+.DS_Store

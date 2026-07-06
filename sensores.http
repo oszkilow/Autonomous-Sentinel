@@ -1,0 +1,211 @@
+# ============================================
+# VARIABLES DE ENTORNO
+# ============================================
+@baseUrl = http://localhost:8081
+@contentType = application/json
+
+# ============================================
+# ENDPOINTS CRUD BÁSICOS
+# ============================================
+
+### 1. Obtener todos los sensores
+GET {{baseUrl}}/api/sensores
+Accept: {{contentType}}
+
+###
+
+### 2. Obtener sensores con paginación
+GET {{baseUrl}}/api/sensores/paginados?page=0&size=10&sort=nombre&direction=asc
+Accept: {{contentType}}
+
+###
+
+### 3. Obtener sensor por ID
+GET {{baseUrl}}/api/sensores/1
+Accept: {{contentType}}
+
+###
+
+### 4. Obtener sensor por nombre
+GET {{baseUrl}}/api/sensores/nombre/Sensor-Temperatura-001
+Accept: {{contentType}}
+
+###
+
+### 5. Crear nuevo sensor
+POST {{baseUrl}}/api/sensores
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Sensor-Temperatura-001",
+  "tipo": "TEMPERATURA",
+  "ubicacion": "Planta-Baja",
+  "valor": 25.5,
+  "unidad": "°C",
+  "estado": "ACTIVO",
+  "descripcion": "Sensor de temperatura ambiental",
+  "valorMinimo": 0.0,
+  "valorMaximo": 50.0,
+  "frecuenciaLecturaSegundos": 60,
+  "activo": true
+}
+
+###
+
+### 6. Actualizar sensor completo (PUT)
+PUT {{baseUrl}}/api/sensores/1
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Sensor-Temperatura-001-Actualizado",
+  "tipo": "TEMPERATURA",
+  "ubicacion": "Planta-Alta",
+  "valor": 26.0,
+  "unidad": "°C",
+  "estado": "ACTIVO",
+  "descripcion": "Sensor de temperatura actualizado",
+  "valorMinimo": 0.0,
+  "valorMaximo": 50.0,
+  "frecuenciaLecturaSegundos": 30,
+  "activo": true
+}
+
+###
+
+### 7. Actualización parcial (PATCH)
+PATCH {{baseUrl}}/api/sensores/1
+Content-Type: {{contentType}}
+
+{
+  "valor": 27.5,
+  "estado": "ALERTA"
+}
+
+###
+
+### 8. Eliminar sensor
+DELETE {{baseUrl}}/api/sensores/1
+
+###
+
+# ============================================
+# ENDPOINTS DE BÚSQUEDA Y FILTRADO
+# ============================================
+
+### 9. Obtener sensores por tipo
+GET {{baseUrl}}/api/sensores/tipo/TEMPERATURA
+Accept: {{contentType}}
+
+###
+
+### 10. Obtener sensores por ubicación
+GET {{baseUrl}}/api/sensores/ubicacion/Planta-Baja
+Accept: {{contentType}}
+
+###
+
+### 11. Obtener sensores por estado
+GET {{baseUrl}}/api/sensores/estado/ACTIVO
+Accept: {{contentType}}
+
+###
+
+### 12. Obtener sensores activos
+GET {{baseUrl}}/api/sensores/activos
+Accept: {{contentType}}
+
+###
+
+### 13. Buscar sensores por keyword
+GET {{baseUrl}}/api/sensores/buscar?keyword=Planta
+Accept: {{contentType}}
+
+###
+
+### 14. Obtener sensores por rango de valores
+GET {{baseUrl}}/api/sensores/rango?min=20&max=30
+Accept: {{contentType}}
+
+###
+
+### 15. Obtener sensores fuera de rango
+GET {{baseUrl}}/api/sensores/fuera-rango
+Accept: {{contentType}}
+
+###
+
+# ============================================
+# ENDPOINTS DE GESTIÓN DE ESTADO
+# ============================================
+
+### 16. Activar sensor
+PATCH {{baseUrl}}/api/sensores/1/activar
+Accept: {{contentType}}
+
+###
+
+### 17. Desactivar sensor
+PATCH {{baseUrl}}/api/sensores/1/desactivar
+Accept: {{contentType}}
+
+###
+
+### 18. Actualizar valor del sensor
+PATCH {{baseUrl}}/api/sensores/1/valor?valor=28.5
+Accept: {{contentType}}
+
+###
+
+# ============================================
+# ENDPOINTS DE ESTADÍSTICAS
+# ============================================
+
+### 19. Contar sensores activos
+GET {{baseUrl}}/api/sensores/estadisticas/activos
+Accept: {{contentType}}
+
+###
+
+# ============================================
+# ENDPOINTS DE MONITOREO (ACTUATOR)
+# ============================================
+
+### 20. Health check
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+###
+
+### 21. Información de la aplicación
+GET {{baseUrl}}/actuator/info
+Accept: {{contentType}}
+
+###
+
+### 22. Métricas
+GET {{baseUrl}}/actuator/metrics
+Accept: {{contentType}}
+
+###
+
+# ============================================
+# DOCUMENTACIÓN API (SWAGGER)
+# ============================================
+
+### 23. Swagger UI
+GET {{baseUrl}}/swagger-ui.html
+
+###
+
+### 24. OpenAPI Docs
+GET {{baseUrl}}/api-docs
+Accept: {{contentType}}
+
+###
+
+# ============================================
+# CONSOLA H2 (SOLO DESARROLLO)
+# ============================================
+
+### 25. H2 Console
+GET {{baseUrl}}/h2-console
